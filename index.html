@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Check: is this message a scam?</title>
+  <meta name="description" content="Paste a suspicious text, email or call script. See the warning signs at once, and let everyone vote: scam or legit. Live, on Supabase.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>🛡️ Scam Check</h1>
+    <p>Got a text, email or call that feels off? Paste it here. You get the warning signs straight away, and everyone else votes: <strong>scam</strong> or <strong>legit</strong>.</p>
+  </header>
+
+  <main>
+    <form id="report" class="card" autocomplete="off">
+      <label for="message">The message you got</label>
+      <textarea id="message" maxlength="1000" rows="4" required
+        placeholder="e.g. Royal Mail: your parcel is on hold. Pay the £1.45 fee within 24 hours: bit.ly/…"></textarea>
+      <div id="flags" class="flags" aria-live="polite"></div>
+      <div class="row">
+        <label for="channel" class="inline">It came by</label>
+        <select id="channel">
+          <option value="text">Text message</option>
+          <option value="email">Email</option>
+          <option value="call">Phone call</option>
+          <option value="social">Social media</option>
+          <option value="other">Something else</option>
+        </select>
+        <button type="submit" id="submit">Check it</button>
+      </div>
+      <p class="hint">Remove your name, account numbers and anything personal before you post. Posts are public.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section>
+      <div class="list-head">
+        <h2>Reported messages</h2>
+        <span id="live" class="live" hidden>● Live</span>
+      </div>
+      <ol id="reports" class="reports"></ol>
+      <p id="empty" class="empty" hidden>No reports yet. Be the first.</p>
+    </section>
+  </main>
+
+  <footer>
+    If you have already paid or given details, call your bank on the number on the back of your card. In the UK, forward scam texts to 7726 and report fraud to Action Fraud.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
